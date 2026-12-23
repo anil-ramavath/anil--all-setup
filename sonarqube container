@@ -5,6 +5,7 @@ sudo chown -R 1000:1000 /opt/sonarqube
 docker run -d \
   --name sonarqube \
   --restart unless-stopped \
+  # in server 9000 is not allowed, so change it to 9090 ( so open port 9090 )
   -p 9000:9000 \
   -v /opt/sonarqube/data:/opt/sonarqube/data \
   -v /opt/sonarqube/logs:/opt/sonarqube/logs \
