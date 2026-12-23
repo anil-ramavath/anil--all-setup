@@ -1,0 +1,12 @@
+sudo mkdir -p /opt/sonarqube/{data,logs,extensions}
+sudo chown -R 1000:1000 /opt/sonarqube
+
+
+docker run -d \
+  --name sonarqube \
+  --restart unless-stopped \
+  -p 9000:9000 \
+  -v /opt/sonarqube/data:/opt/sonarqube/data \
+  -v /opt/sonarqube/logs:/opt/sonarqube/logs \
+  -v /opt/sonarqube/extensions:/opt/sonarqube/extensions \
+  sonarqube:lts-community
